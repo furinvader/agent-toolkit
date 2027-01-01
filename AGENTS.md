@@ -2,6 +2,7 @@
 
 Read the [README](README.md), applicable scoped instructions, [contributor guide](CONTRIBUTING.md) and the [current decisions](docs/decisions/README.md) for the topic you are changing. Follow links into history only as needed. Cite the applicable paths in reviews.
 
+- Follow [Pull requests and releases](CONTRIBUTING.md#pull-requests-and-releases). Never push directly to `main`. Obtain explicit owner authorization before merging, tagging, publishing a release or artifact, or changing repository settings.
 - Preserve the public interfaces and use ordinary immutable values. Keep Git, clocks, files, authorization and presentation in the CLI base. Isolate parser objects within Markdown.
 - Use one concrete example and a failing test before changing a contract. Check both classpaths and update guidance, examples and gates together. Use [the specification](agent-toolkit-spec-v0.3.md) for acceptance behavior.
 - Keep broken examples in code fences or temporary repositories. Run the document and decision checks after edits. Keep generated views and catalog alongside their sources.

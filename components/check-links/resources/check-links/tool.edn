@@ -1,0 +1,5 @@
+{:schema 1 :component "check-links" :command "check-links"
+ :version "0.1.0" :description "Check local Markdown links and images."
+ :tags ["documentation" "links" "markdown"]
+ :operations {"default" {:access :read-project :preview false
+                         :examples ["toolkit check-links --json"]}}}

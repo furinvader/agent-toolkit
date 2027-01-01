@@ -1,0 +1,221 @@
+Final audit against agent-toolkit-spec-v0.3.md, 2027-01-01
+Command excerpts and result summaries omit machine-local paths, options, volatile plan IDs and downloads.
+All revisions identify disposable repositories. There are no commits on the owner branch.
+
+Ubuntu 22.04.3 under WSL2, Git 2.34.1, Python 3.10.12
+Temurin JDK 21.0.13.1+2, CLI 1.12.8.1698, Clojure 1.12.8, Poly 0.3.33
+All checks start at the project root after source .tools/env.
+
+$ scripts/gates.sh
+Temporary baseline for Poly 63715a98e7e35b64b385c2f9216d1fc889ae9216
+clj-kondo v2026.12.07
+cljfmt 0.16.6
+linting took 351ms, errors: 0, warnings: 0
+All source files formatted correctly
+Catalog, dispatch, membership and imports verified.
+  stable since: 63715a9
+  projects: 2   interfaces: 3
+  bases:    1   components: 3
+  project      alias  status   dev
+  --------------------------   ---
+  toolkit      tk      -t-     -t-
+  development  dev     s--     s--
+  interface     brick          tk    dev
+  --------------------------   ---   ---
+  check-links   check-links    st-   st-
+  decision-log  decision-log   st-   st-
+  markdown      markdown       st-   st-
+  -             cli            st-   st-
+OK
+Validation messages []
+Public calls passed
+Public calls passed
+Projects to run tests from: development, toolkit
+Running tests for the development project using test runner: Polylith built-in clojure.test runner...
+Running tests from the development project, including 4 bricks and 1 project: check-links, decision-log, markdown, cli, toolkit
+Testing agent.toolkit.check-links.interface-test
+Ran 8 tests containing 36 assertions.
+0 failures, 0 errors.
+Test results: 36 passes, 0 failures, 0 errors.
+Testing agent.toolkit.cli.core-test
+Ran 11 tests containing 125 assertions.
+0 failures, 0 errors.
+Test results: 125 passes, 0 failures, 0 errors.
+Testing agent.toolkit.cli.snapshot-test
+Ran 9 tests containing 51 assertions.
+0 failures, 0 errors.
+Test results: 51 passes, 0 failures, 0 errors.
+Testing agent.toolkit.decision-log.interface-test
+Ran 15 tests containing 185 assertions.
+0 failures, 0 errors.
+Test results: 185 passes, 0 failures, 0 errors.
+Testing agent.toolkit.markdown.interface-test
+Ran 7 tests containing 47 assertions.
+0 failures, 0 errors.
+Test results: 47 passes, 0 failures, 0 errors.
+Running tests for the toolkit project using test runner: Polylith built-in clojure.test runner...
+Running tests from the toolkit project, including 4 bricks and 1 project: check-links, decision-log, markdown, cli, toolkit
+Testing agent.toolkit.check-links.interface-test
+Ran 8 tests containing 36 assertions.
+0 failures, 0 errors.
+Test results: 36 passes, 0 failures, 0 errors.
+Testing agent.toolkit.cli.core-test
+Ran 11 tests containing 125 assertions.
+0 failures, 0 errors.
+Test results: 125 passes, 0 failures, 0 errors.
+Testing agent.toolkit.cli.snapshot-test
+Ran 9 tests containing 51 assertions.
+0 failures, 0 errors.
+Test results: 51 passes, 0 failures, 0 errors.
+Testing agent.toolkit.decision-log.interface-test
+Ran 15 tests containing 185 assertions.
+0 failures, 0 errors.
+Test results: 185 passes, 0 failures, 0 errors.
+Testing agent.toolkit.markdown.interface-test
+Ran 7 tests containing 47 assertions.
+0 failures, 0 errors.
+Test results: 47 passes, 0 failures, 0 errors.
+Testing agent.toolkit.assembly-test
+Ran 1 tests containing 4 assertions.
+0 failures, 0 errors.
+Test results: 4 passes, 0 failures, 0 errors.
+Testing agent.toolkit.lifecycle-test
+Ran 1 tests containing 240 assertions.
+0 failures, 0 errors.
+Test results: 240 passes, 0 failures, 0 errors.
+Execution time: 25 seconds
+Testing agent.toolkit.markdown.interface-test
+Testing agent.toolkit.check-links.interface-test
+Testing agent.toolkit.decision-log.interface-test
+Testing agent.toolkit.cli.snapshot-test
+Testing agent.toolkit.cli.core-test
+Testing agent.toolkit.lifecycle-test
+Testing agent.toolkit.assembly-test
+Ran 52 tests containing 688 assertions.
+0 failures, 0 errors.
+
+$ scripts/gate-tests.sh
+Temporary baseline for Poly 5aa8e47ec18bb8b96c2e2d0523a670417ad4a4d7
+Catalog, dispatch, membership and imports verified.
+Empty assembly rejected
+Missing or unselected brick in projects/toolkit/deps.edn
+Private import rejected
+Forbidden brick import from check-links to markdown.parser
+Grouped private import rejected
+Forbidden brick import from check-links to markdown.parser
+Circular dependency rejected
+Forbidden brick import from markdown to check-links.interface
+Base import rejected
+Forbidden brick import from markdown to cli.core
+Defect in component rejected
+components/markdown/src/agent/toolkit/markdown/illegal.clj:2:9: error: Unresolved symbol: undeclared
+Formatting in component rejected
+components/markdown/src/agent/toolkit/markdown/illegal.clj has incorrect formatting
+--- a/components/markdown/src/agent/toolkit/markdown/illegal.clj
++++ b/components/markdown/src/agent/toolkit/markdown/illegal.clj
+Generated data drift rejected
+Catalog or dispatch drift. Run build catalog.
+Negative gates passed.
+
+$ clojure -Srepro -T:build uber
+Catalog, dispatch, membership and imports verified.
+projects/toolkit/target/toolkit.jar
+
+$ python3 scripts/acceptance.py
+JAR resources and manifest passed 8e77a7b90e6e2942ab657eedc283b0acdf18cf3d91a9fb32252359c9fad78a08
+Unadopted CI check reported zero records and topics and kept the link diff
+Read-only comparison preserved the caller's report
+Working warning, committed omission and committed repair passed 32b290c9cbab4d91655dae0ba3bdd927893dd383 3dc304ca906fd62290e13163cc7f605e9cfa8d38 bb32e31a95e44880747b95d4d6e2688555ebe84a
+Preview, stale target refusal, fresh approval, closure and no-op generation passed
+
+$ PATH="$PWD/.tools/powershell:$PATH" scripts/test-install.sh
+Revision 0d21e961080c636070a5fa911ee508bb4c6ed8bb
+Revision 0d21e961080c636070a5fa911ee508bb4c6ed8bb
+Upgrade 70cfa62f12906a86587117f488930054a519117e failed after pointer replacement. Prior release and preview restored.
+PowerShell on Linux also matched, exit 0.
+Matching UTF-8 JSON, exit 0. check-links --json -- --Café & 中文 % guide.md
+PowerShell on Linux also matched, exit 1.
+Matching UTF-8 JSON, exit 1. check-links --json broken.md
+PowerShell on Linux also matched, exit 2.
+Matching UTF-8 JSON, exit 2. search --json
+PowerShell on Linux also matched, exit 3.
+Matching UTF-8 JSON, exit 3. check-links --json --ci --base empty --head 0000000000000000000000000000000000000000
+PowerShell on Linux also matched, exit 4.
+Matching UTF-8 JSON, exit 4. decisions init --json --apply
+PowerShell on Linux also matched, exit 5.
+Matching UTF-8 JSON, exit 5. check-links --json invalid.md
+PowerShell on Linux also matched, exit 0.
+Matching UTF-8 JSON, exit 0. list --json
+PowerShell on Linux also matched, exit 2.
+Matching UTF-8 JSON, exit 2. check-links --json broken.md
+T09 Linux installation and launch checks passed.
+
+$ scripts/test-skills.sh
+review-markdown with CLI hidden. Point to exact heading IDs. Review only. Do not repair. Found # Renamed in Notes.md
+manage-decisions with CLI hidden. Use numbered records under architecture. Only the board can accept. Found # Queue in the numbered record
+Portable skill checks passed. No agent client was exercised.
+
+Native Windows 11 build 26300, NTFS, PowerShell 7.7.0, Git 2.55.0.windows.5, Python 3.12.10
+Temurin JRE 21.0.13.1+2 extracted in temporary storage outside OneDrive.
+JRE ZIP SHA-256 e15ee1e54a5a3b38027a09cedfa87bc3348d7dd3ce50866dd3d9671d7fffc6c1
+Fresh WSL source export and nine dependency JARs, isolated home and process environment.
+The application JAR was the WSL build above, checked for the same SHA-256.
+Native results below are summarized. The JAR and source checks used a plain export.
+Git acceptance exercised separate disposable repositories.
+
+$ java -cp $cp clojure.main -m test-runner
+The classpath contains Windows paths corresponding to the WSL output of
+clojure -Srepro -Spath -A:dev:test, joined with semicolons.
+Ran 52 tests containing 676 assertions.
+0 failures, 0 errors.
+
+$ java -jar projects/toolkit/target/toolkit.jar check-links --json
+26 Markdown sources, zero findings, 48 external references, no Git boundary in a plain tree.
+$ java -jar projects/toolkit/target/toolkit.jar decisions check --json
+12 files, 8 records, 8 topics, zero findings.
+$ java -jar projects/toolkit/target/toolkit.jar decisions generate --json
+No changes.
+
+$ pwsh -NoLogo -NoProfile -NonInteractive -File scripts/test-windows-files.ps1
+Refused NTFS short names, stale ACL and read-only approvals, and read-only replacement.
+Fresh plan preserved protected permissions. Committed symbolic link refused.
+Live symbolic link unverified. Windows denied the creation privilege.
+
+$ python scripts/acceptance.py
+Passed JAR resources and manifest, unadopted counts and diff, local warning, committed omission and repair,
+preview, stale target refusal, fresh approval, closure and no-op generation.
+Fixture revisions 4a60e8429551622d6618c2283cd7ea47750b2a76 fe42dd4c033c5bb1df89b2da5beaaea5a77cf039 3022d1c322ec591a0d17b94aa6c89b80d3a16708
+The Windows build, native installer, PowerShell launcher and JDK 25 run in windows.txt predate this audit.
+
+Initial failures reproduced before the fixes
+* Entering a grouped private import passed the build gate. The additional negative gate now rejects it.
+* A comparison overwrote a pre-existing .tools/changes.json. The script now processes the report in memory.
+* A check of two unadopted trees lacked the records and topics counters.
+* A permission edit left an approval valid and rollback removed a competing identical file.
+* A metadata-only edit during rollback was silently reset.
+* Deep settings could overflow the stack, and a numbered architecture log was missed during adoption.
+* Git configuration could hide case-only moves, materialized symlinks or submodule changes.
+* Escaped table cells and email autolinks lost their exact source spelling.
+* Long EDN reasons overflowed a regex, and an incorrect generated notice masked closure review.
+
+Final Ubuntu self-checks with data excerpts
+$ .tools/jdk21/bin/java -jar projects/toolkit/target/toolkit.jar check-links --json
+{"coverage": {"external": 48, "skipped": 1, "unsupported": 0}, "details": [{"count": 1, "path": ".git", "reason": "git"}, {"count": 48, "path": "agent-toolkit-spec-v0.3.md", "reason": "external"}], "files": 26, "findings": []}
+$ .tools/jdk21/bin/java -jar projects/toolkit/target/toolkit.jar decisions check --json
+{"coverage": {"external": 0, "skipped": 1, "unsupported": 0}, "details": [{"count": 1, "path": ".git", "reason": "git"}], "files": 12, "findings": [], "records": 8, "topics": 8}
+$ .tools/jdk21/bin/java -jar projects/toolkit/target/toolkit.jar decisions generate --json
+{"applied": false, "changes": [], "decision": "docs/decisions", "findings": [], "operation": "generate", "reason": null, "unrelated": []}
+$ .tools/jdk25/bin/java -jar projects/toolkit/target/toolkit.jar check-links --json
+{"coverage": {"external": 48, "skipped": 1, "unsupported": 0}, "details": [{"count": 1, "path": ".git", "reason": "git"}, {"count": 48, "path": "agent-toolkit-spec-v0.3.md", "reason": "external"}], "files": 26, "findings": []}
+$ .tools/jdk25/bin/java -jar projects/toolkit/target/toolkit.jar decisions check --json
+{"coverage": {"external": 0, "skipped": 1, "unsupported": 0}, "details": [{"count": 1, "path": ".git", "reason": "git"}], "files": 12, "findings": [], "records": 8, "topics": 8}
+$ .tools/jdk25/bin/java -jar projects/toolkit/target/toolkit.jar decisions generate --json
+{"applied": false, "changes": [], "decision": "docs/decisions", "findings": [], "operation": "generate", "reason": null, "unrelated": []}
+
+In a clean disposable checkout, with TOOLKIT_JAR set to the final WSL build
+$ scripts/compare.sh empty 46f42b5dc9423f59e43ede2a045e078ba0536b30
+check-links ok 0 review warnings
+decisions check ok 8 review warnings
+decisions compare ok 8 review warnings
+Owner review required true
+GITHUB_OUTPUT received required=true. No project report file created.

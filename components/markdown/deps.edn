@@ -1,0 +1,5 @@
+{:paths ["src" "resources"]
+ :deps {org.commonmark/commonmark {:mvn/version "0.33.0"}
+        org.commonmark/commonmark-ext-gfm-tables {:mvn/version "0.33.0"}
+        org.commonmark/commonmark-ext-gfm-strikethrough {:mvn/version "0.33.0"}}
+ :aliases {:test {:extra-paths ["test"] :extra-deps {org.clojure/test.check {:mvn/version "1.1.3"}}}}}

@@ -1,0 +1,9 @@
+{:paths []
+ :mvn/repos {"central" {:url "https://repo.maven.apache.org/maven2/"}}
+ :deps {org.clojure/clojure {:mvn/version "1.12.8"}
+          agent.toolkit/markdown {:local/root "../../components/markdown"}
+          agent.toolkit/check-links {:local/root "../../components/check-links"}
+          agent.toolkit/decision-log {:local/root "../../components/decision-log"}
+          agent.toolkit/cli {:local/root "../../bases/cli"}}
+ :aliases {:test {:extra-paths ["test"]
+                  :extra-deps {org.clojure/test.check {:mvn/version "1.1.3"}}}}}

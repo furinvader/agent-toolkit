@@ -1,0 +1,31 @@
+#!/bin/sh
+set -eu
+
+invalid() {
+    printf '%s\n' 'Invalid toolkit installation. Check active.edn and the immutable release.' >&2
+    exit 4
+}
+hex() {
+    case "$1" in ''|*[!0-9a-f]*) invalid ;; esac
+}
+verify() {
+    [ -f "$1" ] && [ ! -L "$1" ] || invalid
+    actual=$(sha256sum < "$1") || invalid
+    [ "${actual%% *}" = "$2" ] || invalid
+}
+
+root=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd -P) || invalid
+pointer=$root/active.edn
+[ -f "$pointer" ] && [ ! -L "$pointer" ] || invalid
+IFS='"' read -r _ rev _ jar_hash _ manifest_hash _ < "$pointer" || invalid
+hex "$rev"
+hex "$jar_hash"
+hex "$manifest_hash"
+[ "${#rev}" -eq 40 ] || [ "${#rev}" -eq 64 ] || invalid
+[ "${#jar_hash}" -eq 64 ] && [ "${#manifest_hash}" -eq 64 ] || invalid
+printf '{:schema 1 :revision "%s" :sha256 "%s" :manifest "%s"}\n'     "$rev" "$jar_hash" "$manifest_hash" | cmp -s - "$pointer" || invalid
+release="$root/releases/$rev"
+[ ! -L "$root/releases" ] && [ ! -L "$release" ] || invalid
+verify "$release/manifest.edn" "$manifest_hash"
+verify "$release/toolkit.jar" "$jar_hash"
+exec java -Dfile.encoding=UTF-8 -Dstdout.encoding=UTF-8 -Dstderr.encoding=UTF-8     -jar "$release/toolkit.jar" "$@"

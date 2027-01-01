@@ -1,0 +1,28 @@
+{:schema 1 :component "decision-log" :command "decisions"
+ :version "0.1.0" :description "Maintain and compare architecture decision records."
+ :tags ["architecture" "decisions" "documentation" "markdown"]
+ :operations
+ {"init" {:access :write-draft :preview true
+              :examples ["toolkit decisions init"]}
+  "new" {:access :write-draft :preview true
+              :examples ["toolkit decisions new choose-edn --topic format --date 2027-01-01 --body draft.txt"]}
+  "list" {:access :read-project :preview false
+              :examples ["toolkit decisions list --history"]}
+  "search" {:access :read-project :preview false
+              :examples ["toolkit decisions search format"]}
+  "show" {:access :read-project :preview false
+              :examples ["toolkit decisions show --topic format"]}
+  "check" {:access :read-project :preview false
+              :examples ["toolkit decisions check"]}
+  "generate" {:access :write-generated :preview true
+              :examples ["toolkit decisions generate"]}
+  "compare" {:access :read-project :preview false
+              :examples ["toolkit decisions compare --base empty"]}
+  "accept" {:access :change-outcome :preview true
+              :examples ["toolkit decisions accept choose-edn --date 2027-01-02 --reason \"One reader\""]}
+  "reject" {:access :change-outcome :preview true
+              :examples ["toolkit decisions reject choose-edn --date 2027-01-02 --reason \"Not portable\""]}
+  "supersede" {:access :write-draft :preview true
+              :examples ["toolkit decisions supersede choose-edn choose-json --date 2027-01-03 --body draft.txt"]}
+  "retire" {:access :write-draft :preview true
+              :examples ["toolkit decisions retire choose-edn retire-format --date 2027-01-03 --body draft.txt"]}}}

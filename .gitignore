@@ -1,0 +1,8 @@
+.tools/
+.cpcache/
+.clj-kondo/.cache/
+.lsp/
+target/
+*.class
+*.log
+.nrepl-port

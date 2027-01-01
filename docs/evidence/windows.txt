@@ -1,0 +1,183 @@
+Agent Toolkit v0.3 acceptance evidence, native Windows 11 x64, 2027-01-01
+NT build 10.0.26300, NTFS, ANSI code page 1252, PowerShell 7.7.0.
+Git 2.55.0.windows.5, Python 3.12.10, Clojure 1.12.8, CLI 1.12.8.1691.
+Temurin 21.0.13.1+2 for development, 25.0.5.1+2 for smoke tests.
+Verified MSI unpacked into local temporary storage. No machine installation.
+PowerShell ran the packaged CLI with a private tool cache and JVM home.
+All Git revisions refer to disposable copies of the WSL working tree.
+The build and install fixture was 5e22cdfc17eda583f555f3693b8121cfe2efa43e.
+The install preview and apply targeted only a throwaway home in that fixture.
+Excerpts omit ANSI color, machine-local options, downloads and volatile identifiers.
+Shell variable $paths denotes the full source list in scripts/gates.sh.
+
+$ clj-kondo --repro --cache false --config-dir .clj-kondo --fail-level warning --lint @paths
+clj-kondo v2026.12.07
+linting took 430ms, errors: 0, warnings: 0
+
+$ java -jar <tools>/cljfmt.jar check --config .cljfmt.edn @paths
+cljfmt 0.16.6
+All source files formatted correctly
+
+$ clojure -Srepro -T:build check
+Catalog, dispatch, membership and imports verified.
+
+$ clojure -Srepro -M:poly info
+  stable since: 5e22cdf
+  projects: 2   interfaces: 3
+  bases:    1   components: 3
+  project      alias  status   dev
+  --------------------------   ---
+  toolkit      tk      -t-     -t-
+  development  dev     s--     s--
+  interface     brick          tk    dev
+  --------------------------   ---   ---
+  check-links   check-links    st-   st-
+  decision-log  decision-log   st-   st-
+  markdown      markdown       st-   st-
+  -             cli            st-   st-
+
+$ clojure -Srepro -M:poly check :dev
+OK
+
+$ clojure -Srepro -M:poly ws get:messages
+[]
+
+$ clojure -Srepro -M:poly test :all :dev
+Projects to run tests from: development, toolkit
+Running tests from the development project, including 4 bricks and 1 project: check-links, decision-log, markdown, cli, toolkit
+Ran 5 tests containing 32 assertions.
+0 failures, 0 errors.
+Ran 6 tests containing 37 assertions.
+0 failures, 0 errors.
+Ran 6 tests containing 105 assertions.
+0 failures, 0 errors.
+Ran 9 tests containing 161 assertions.
+0 failures, 0 errors.
+Ran 5 tests containing 41 assertions.
+0 failures, 0 errors.
+Running tests from the toolkit project, including 4 bricks and 1 project: check-links, decision-log, markdown, cli, toolkit
+Ran 5 tests containing 32 assertions.
+0 failures, 0 errors.
+Ran 6 tests containing 37 assertions.
+0 failures, 0 errors.
+Ran 6 tests containing 105 assertions.
+0 failures, 0 errors.
+Ran 9 tests containing 161 assertions.
+0 failures, 0 errors.
+Ran 5 tests containing 41 assertions.
+0 failures, 0 errors.
+Ran 1 tests containing 240 assertions.
+0 failures, 0 errors.
+Ran 1 tests containing 4 assertions.
+0 failures, 0 errors.
+
+$ clojure -Srepro -M:dev -e (public_calls from scripts/gates.sh) in dev
+Public calls passed
+
+$ clojure -Srepro -M -e (public_calls from scripts/gates.sh) in toolkit
+Public calls passed
+
+$ clojure -Srepro -M:dev:test
+Testing agent.toolkit.markdown.interface-test
+Testing agent.toolkit.check-links.interface-test
+Testing agent.toolkit.decision-log.interface-test
+Testing agent.toolkit.cli.core-test
+Testing agent.toolkit.cli.snapshot-test
+Testing agent.toolkit.assembly-test
+Testing agent.toolkit.lifecycle-test
+Ran 33 tests containing 620 assertions.
+0 failures, 0 errors.
+
+PowerShell replay of scripts/gate-tests.sh with an independent clean fixture.
+Each mutation required a nonzero process exit and the indicated diagnostic.
+The build check ran before mutation and after each graph or catalog change.
+The lint and format commands above targeted the malformed illegal.clj file.
+Temporary native gate fixture bc98fb87d90ae45fd3c6ade5edd8f57e0dea4d0e
+Empty assembly rejected (Missing or unselected brick)
+Private import rejected (Forbidden brick import)
+Circular dependency rejected (Forbidden brick import)
+Base import rejected (Forbidden brick import)
+Defect in component rejected (Unresolved symbol: undeclared)
+Formatting in component rejected (illegal.clj)
+Generated data drift rejected (Catalog or dispatch drift)
+Negative gates passed. Clean tree.
+
+$ clojure -Srepro -T:build uber
+Catalog, dispatch, membership and imports verified.
+projects/toolkit/target/toolkit.jar
+
+$ python.exe -u scripts/acceptance.py
+JAR resources and manifest passed aea106bfe6106ccf3c60f67e40051eff03e18bbe01bda5c5e6a899e4cbd03fe6
+Working warning, committed omission and committed repair passed 5af84ec94ee49ca5407249c527f6741e60e965ef 52d55490d50be708c904a7f83db1445cb997c75e b96f4f01430c4f904ae705705dae14fc8c2dda3d
+Preview, stale target refusal, fresh approval, closure and no-op generation passed
+
+$ pwsh.exe -NoProfile -File scripts/test-install.ps1
+Revision 5e22cdfc17eda583f555f3693b8121cfe2efa43e
+Matching UTF-8 output for exit 0 and arguments check-links --json -- --Café & 50% guide.md
+Matching UTF-8 output for exit 1 and arguments check-links --json -- --Café & 中文 % guide.md
+Matching UTF-8 output for exit 1 and arguments check-links --json broken.md
+Matching UTF-8 output for exit 2 and arguments search --json
+Matching UTF-8 output for exit 3 and arguments check-links --json --ci --base empty --head 0000000000000000000000000000000000000000
+Matching UTF-8 output for exit 4 and arguments decisions init --json --apply
+Matching UTF-8 output for exit 5 and arguments check-links --json invalid.md
+Matching UTF-8 output for exit 1 and arguments check-links --json jump.md
+Matching UTF-8 output for exit 0 and arguments list --json
+Matching UTF-8 output for exit 2 and arguments check-links --json broken.md
+Native Windows installation and launch checks passed.
+The search invocation passed one empty string after --json.
+The CJK comparison passed UTF-8 bytes encoded per argument to java.exe with
+-Dagent.toolkit.argv64=true. The PS1 launcher received the original text.
+Other comparisons used plain java -jar. Each result had one terminal LF.
+Other assertions covered no-op reinstall, owner-only ACLs, missing Git,
+junction rejection, untrusted settings and refusal of an edited install.
+
+$ pwsh -NoProfile -File scripts/test-windows-files.ps1
+Using the same built JAR with the extended test in fixture 1dd4f18ce06c126d45e1ed2346bb83dc5edb59eb.
+8.3 alias refused.
+Read-only change invalidated approval. Read-only replacement refused.
+ACL-only edit refused. Fresh plan preserved protected permissions.
+Committed symbolic link refused.
+WARNING: Live symbolic link unverified. Windows denied the creation privilege.
+
+$ bash scripts/test-skills.sh
+review-markdown with CLI hidden. Point to exact heading IDs. Review only. Do not repair. Found # Renamed in Notes.md
+manage-decisions with CLI hidden. Use numbered records under architecture. Only the board can accept. Found # Queue in the numbered record
+Portable skill checks passed. No agent client was exercised.
+
+$ java -version
+openjdk version "21.0.13.1" 2026-11-17 LTS
+OpenJDK Runtime Environment Temurin-21.0.13.1+2 (build 21.0.13.1+2-LTS)
+OpenJDK 64-Bit Server VM Temurin-21.0.13.1+2 (build 21.0.13.1+2-LTS, mixed mode, sharing)
+
+$ java -jar projects/toolkit/target/toolkit.jar check-links --json
+{"command":"check-links","data":{"coverage":{"external":48,"skipped":1,"unsupported":0},"details":[{"count":1,"path":".git","reason":"git"},{"count":48,"path":"agent-toolkit-spec-v0.3.md","reason":"external"}],"files":26,"findings":[]},"error":null,"schema":1,"status":"ok","tool":"check-links"}
+
+$ java -jar projects/toolkit/target/toolkit.jar decisions check --json
+{"command":"decisions check","data":{"coverage":{"external":0,"skipped":1,"unsupported":0},"details":[{"count":1,"path":".git","reason":"git"}],"files":12,"findings":[],"records":8,"topics":8},"error":null,"schema":1,"status":"ok","tool":"decisions"}
+
+$ java -jar projects/toolkit/target/toolkit.jar decisions generate --json
+{"command":"decisions generate","data":{"applied":false,"changes":[],"decision":"docs/decisions","findings":[],"operation":"generate","planId":"<omitted>","reason":null,"unrelated":[]},"error":null,"schema":1,"status":"ok","tool":"decisions"}
+
+$ java -version
+openjdk version "25.0.5.1" 2026-11-17 LTS
+OpenJDK Runtime Environment Temurin-25.0.5.1+2 (build 25.0.5.1+2-LTS)
+OpenJDK 64-Bit Server VM Temurin-25.0.5.1+2 (build 25.0.5.1+2-LTS, mixed mode, sharing)
+
+$ java -jar projects/toolkit/target/toolkit.jar check-links --json
+{"command":"check-links","data":{"coverage":{"external":48,"skipped":1,"unsupported":0},"details":[{"count":1,"path":".git","reason":"git"},{"count":48,"path":"agent-toolkit-spec-v0.3.md","reason":"external"}],"files":26,"findings":[]},"error":null,"schema":1,"status":"ok","tool":"check-links"}
+
+$ java -jar projects/toolkit/target/toolkit.jar decisions check --json
+{"command":"decisions check","data":{"coverage":{"external":0,"skipped":1,"unsupported":0},"details":[{"count":1,"path":".git","reason":"git"}],"files":12,"findings":[],"records":8,"topics":8},"error":null,"schema":1,"status":"ok","tool":"decisions"}
+
+$ java -jar projects/toolkit/target/toolkit.jar decisions generate --json
+{"command":"decisions generate","data":{"applied":false,"changes":[],"decision":"docs/decisions","findings":[],"operation":"generate","planId":"<omitted>","reason":null,"unrelated":[]},"error":null,"schema":1,"status":"ok","tool":"decisions"}
+
+Initial failure observations before the above runs
+Six test errors from deleting Git read-only objects on NTFS.
+Raw java.exe lost CJK arguments on both JDKs. A CJK user.home supplied
+through JAVA_TOOL_OPTIONS also became invalid. The fixture uses an ASCII
+home, a Unicode working directory and Unicode input and output.
+An ACL-only edit allowed a stale write and the replacement lost its private ACL.
+An existing NTFS short name resolved despite differing from the directory entry.
+The WSL fixes and fresh native fixture results above cover these cases.
+Live symbolic link creation failed with Windows error 1314. No privileges changed.

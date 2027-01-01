@@ -1,0 +1,273 @@
+Agent Toolkit v0.3 acceptance evidence, Ubuntu 22.04.3 under WSL2, 2027-01-01
+Output excerpts omit ANSI color, machine-local options, downloads and repeated lines.
+All Git revisions below are disposable test data. The owner branch has no commits.
+
+$ java -version
+openjdk version "21.0.13.1" 2026-11-17 LTS
+OpenJDK Runtime Environment Temurin-21.0.13.1+2 (build 21.0.13.1+2-LTS)
+OpenJDK 64-Bit Server VM Temurin-21.0.13.1+2 (build 21.0.13.1+2-LTS, mixed mode, sharing)
+
+$ scripts/gates.sh
+Temporary baseline for Poly e0eb20985f36f525b723993c03d7c5efafe4da2c
+clj-kondo v2026.12.07
+cljfmt 0.16.6
+linting took 293ms, errors: 0, warnings: 0
+All source files formatted correctly
+Catalog, dispatch, membership and imports verified.
+  stable since: e0eb209
+
+  projects: 2   interfaces: 3
+  bases:    1   components: 3
+
+  project      alias  status   dev
+  --------------------------   ---
+  toolkit      tk      -t-     -t-
+  development  dev     s--     s--
+
+  interface     brick          tk    dev
+  --------------------------   ---   ---
+  check-links   check-links    st-   st-
+  decision-log  decision-log   st-   st-
+  markdown      markdown       st-   st-
+  -             cli            st-   st-
+OK
+Validation messages []
+Public calls passed
+Public calls passed
+Projects to run tests from: development, toolkit
+
+Running tests for the development project using test runner: Polylith built-in clojure.test runner...
+Running tests from the development project, including 4 bricks and 1 project: check-links, decision-log, markdown, cli, toolkit
+
+Testing agent.toolkit.check-links.interface-test
+
+Ran 5 tests containing 32 assertions.
+0 failures, 0 errors.
+
+Test results: 32 passes, 0 failures, 0 errors.
+
+Testing agent.toolkit.cli.core-test
+
+Ran 6 tests containing 105 assertions.
+0 failures, 0 errors.
+
+Test results: 105 passes, 0 failures, 0 errors.
+
+Testing agent.toolkit.cli.snapshot-test
+
+Ran 6 tests containing 40 assertions.
+0 failures, 0 errors.
+
+Test results: 40 passes, 0 failures, 0 errors.
+
+Testing agent.toolkit.decision-log.interface-test
+
+Ran 9 tests containing 161 assertions.
+0 failures, 0 errors.
+
+Test results: 161 passes, 0 failures, 0 errors.
+
+Testing agent.toolkit.markdown.interface-test
+
+Ran 5 tests containing 41 assertions.
+0 failures, 0 errors.
+
+Test results: 41 passes, 0 failures, 0 errors.
+Running tests for the toolkit project using test runner: Polylith built-in clojure.test runner...
+Running tests from the toolkit project, including 4 bricks and 1 project: check-links, decision-log, markdown, cli, toolkit
+
+Testing agent.toolkit.check-links.interface-test
+
+Ran 5 tests containing 32 assertions.
+0 failures, 0 errors.
+
+Test results: 32 passes, 0 failures, 0 errors.
+
+Testing agent.toolkit.cli.core-test
+
+Ran 6 tests containing 105 assertions.
+0 failures, 0 errors.
+
+Test results: 105 passes, 0 failures, 0 errors.
+
+Testing agent.toolkit.cli.snapshot-test
+
+Ran 6 tests containing 40 assertions.
+0 failures, 0 errors.
+
+Test results: 40 passes, 0 failures, 0 errors.
+
+Testing agent.toolkit.decision-log.interface-test
+
+Ran 9 tests containing 161 assertions.
+0 failures, 0 errors.
+
+Test results: 161 passes, 0 failures, 0 errors.
+
+Testing agent.toolkit.markdown.interface-test
+
+Ran 5 tests containing 41 assertions.
+0 failures, 0 errors.
+
+Test results: 41 passes, 0 failures, 0 errors.
+
+Testing agent.toolkit.assembly-test
+
+Ran 1 tests containing 4 assertions.
+0 failures, 0 errors.
+
+Test results: 4 passes, 0 failures, 0 errors.
+
+Testing agent.toolkit.lifecycle-test
+
+Ran 1 tests containing 240 assertions.
+0 failures, 0 errors.
+
+Test results: 240 passes, 0 failures, 0 errors.
+
+Execution time: 16 seconds
+
+Testing agent.toolkit.markdown.interface-test
+
+Testing agent.toolkit.check-links.interface-test
+
+Testing agent.toolkit.decision-log.interface-test
+
+Testing agent.toolkit.cli.snapshot-test
+
+Testing agent.toolkit.cli.core-test
+
+Testing agent.toolkit.lifecycle-test
+
+Testing agent.toolkit.assembly-test
+
+Ran 33 tests containing 623 assertions.
+0 failures, 0 errors.
+
+$ scripts/gate-tests.sh
+Temporary baseline for Poly 1b3334eecaa0b1f81edf51b25bf6a7dfcebf5356
+Catalog, dispatch, membership and imports verified.
+Empty assembly rejected
+Missing or unselected brick in projects/toolkit/deps.edn
+Private import rejected
+Forbidden brick import from check-links to markdown.parser
+Circular dependency rejected
+Forbidden brick import from markdown to check-links.interface
+Base import rejected
+Forbidden brick import from markdown to cli.core
+Defect in component rejected
+components/markdown/src/agent/toolkit/markdown/illegal.clj:2:9: error: Unresolved symbol: undeclared
+Formatting in component rejected
+components/markdown/src/agent/toolkit/markdown/illegal.clj has incorrect formatting
+--- a/components/markdown/src/agent/toolkit/markdown/illegal.clj
++++ b/components/markdown/src/agent/toolkit/markdown/illegal.clj
+Generated data drift rejected
+Catalog or dispatch drift. Run build catalog.
+Negative gates passed.
+
+$ clojure -Srepro -T:build uber
+Catalog, dispatch, membership and imports verified.
+projects/toolkit/target/toolkit.jar
+
+$ python3 scripts/acceptance.py
+JAR resources and manifest passed fdc561ce656be97cb41966c1f46083d4922618a0a96e4df84587d30fac944b13
+Working warning, committed omission and committed repair passed 45cbcb3e56b55ecae1f910813d0578bc8a2ffe41 09daf6677ddf05e02da7b4d1e420072f0c383303 ab5b44d4c9673432e6f6abf9841f8bfb81c506e0
+Preview, stale target refusal, fresh approval, closure and no-op generation passed
+
+$ PATH="$PWD/.tools/powershell:$PATH" scripts/test-install.sh
+Revision ae2e5f9d704a7aff3f9387bb40fe826f8090b7f7
+Revision ae2e5f9d704a7aff3f9387bb40fe826f8090b7f7
+PowerShell on Linux also matched, exit 0.
+Matching UTF-8 JSON, exit 0. check-links --json -- --Café & 中文 % guide.md
+PowerShell on Linux also matched, exit 1.
+Matching UTF-8 JSON, exit 1. check-links --json broken.md
+PowerShell on Linux also matched, exit 2.
+Matching UTF-8 JSON, exit 2. search --json
+PowerShell on Linux also matched, exit 3.
+Matching UTF-8 JSON, exit 3. check-links --json --ci --base empty --head 0000000000000000000000000000000000000000
+PowerShell on Linux also matched, exit 4.
+Matching UTF-8 JSON, exit 4. decisions init --json --apply
+PowerShell on Linux also matched, exit 5.
+Matching UTF-8 JSON, exit 5. check-links --json invalid.md
+PowerShell on Linux also matched, exit 0.
+Matching UTF-8 JSON, exit 0. list --json
+PowerShell on Linux also matched, exit 2.
+Matching UTF-8 JSON, exit 2. check-links --json broken.md
+T09 Linux installation and launch checks passed.
+
+$ scripts/test-skills.sh
+review-markdown with CLI hidden. Point to exact heading IDs. Review only. Do not repair. Found # Renamed in Notes.md
+manage-decisions with CLI hidden. Use numbered records under architecture. Only the board can accept. Found # Queue in the numbered record
+Portable skill checks passed. No agent client was exercised.
+
+$ .tools/jdk21/bin/java -jar projects/toolkit/target/toolkit.jar check-links --json
+{"command": "check-links", "data": {"coverage": {"external": 48, "skipped": 1, "unsupported": 0}, "details": [{"count": 1, "path": ".git", "reason": "git"}, {"count": 48, "path": "agent-toolkit-spec-v0.3.md", "reason": "external"}], "files": 26, "findings": []}, "error": null, "schema": 1, "status": "ok", "tool": "check-links"}
+
+$ .tools/jdk21/bin/java -jar projects/toolkit/target/toolkit.jar decisions check --json
+{"command": "decisions check", "data": {"coverage": {"external": 0, "skipped": 1, "unsupported": 0}, "details": [{"count": 1, "path": ".git", "reason": "git"}], "files": 12, "findings": [], "records": 8, "topics": 8}, "error": null, "schema": 1, "status": "ok", "tool": "decisions"}
+
+$ .tools/jdk21/bin/java -jar projects/toolkit/target/toolkit.jar decisions generate --json
+{"command": "decisions generate", "data": {"applied": false, "changes": [], "decision": "docs/decisions", "findings": [], "operation": "generate", "planId": "(omitted)", "reason": null, "unrelated": []}, "error": null, "schema": 1, "status": "ok", "tool": "decisions"}
+
+$ .tools/jdk25/bin/java -version
+openjdk version "25.0.5.1" 2026-11-17 LTS
+OpenJDK Runtime Environment Temurin-25.0.5.1+2 (build 25.0.5.1+2-LTS)
+OpenJDK 64-Bit Server VM Temurin-25.0.5.1+2 (build 25.0.5.1+2-LTS, mixed mode, sharing)
+
+$ .tools/jdk25/bin/java -jar projects/toolkit/target/toolkit.jar check-links --json
+{"command": "check-links", "data": {"coverage": {"external": 48, "skipped": 1, "unsupported": 0}, "details": [{"count": 1, "path": ".git", "reason": "git"}, {"count": 48, "path": "agent-toolkit-spec-v0.3.md", "reason": "external"}], "files": 26, "findings": []}, "error": null, "schema": 1, "status": "ok", "tool": "check-links"}
+
+$ .tools/jdk25/bin/java -jar projects/toolkit/target/toolkit.jar decisions check --json
+{"command": "decisions check", "data": {"coverage": {"external": 0, "skipped": 1, "unsupported": 0}, "details": [{"count": 1, "path": ".git", "reason": "git"}], "files": 12, "findings": [], "records": 8, "topics": 8}, "error": null, "schema": 1, "status": "ok", "tool": "decisions"}
+
+$ .tools/jdk25/bin/java -jar projects/toolkit/target/toolkit.jar decisions generate --json
+{"command": "decisions generate", "data": {"applied": false, "changes": [], "decision": "docs/decisions", "findings": [], "operation": "generate", "planId": "(omitted)", "reason": null, "unrelated": []}, "error": null, "schema": 1, "status": "ok", "tool": "decisions"}
+
+$ scripts/compare.sh empty 8527cde5b441aa8691598708845f330e4bb01f44
+check-links ok 0 findings []
+decisions check ok 8 findings ['REVIEW_REQUIRED']
+decisions compare ok 8 findings ['REVIEW_REQUIRED']
+Owner review required true
+
+Ubuntu regression after native Windows fixes, 2027-01-01
+
+$ scripts/gates.sh
+Temporary baseline for Poly 1bb95e8a87dfa7c7683639db7a80ebe2d1c7ff3a
+clj-kondo v2026.12.07
+cljfmt 0.16.6
+linting took 305ms, errors: 0, warnings: 0
+All source files formatted correctly
+Catalog, dispatch, membership and imports verified.
+Validation messages []
+Public calls passed
+Public calls passed
+Ran 33 tests containing 624 assertions.
+0 failures, 0 errors.
+
+$ clojure -Srepro -T:build uber
+projects/toolkit/target/toolkit.jar
+
+$ python3 scripts/acceptance.py
+JAR resources and manifest passed 998e1bc77832a931589bbe3a3faf169bd66e1098bfd6cbef432438d0e5e1127b
+Working warning, committed omission and committed repair passed a8ba84d4480337fbebe09500a2dd274d781c327c 7993834b9ec9e040fe61bb4ec60fa65aa0b4fdd1 7128dedcb9a9b0cc03d8965b8852bc3c288f0feb
+Preview, stale target refusal, fresh approval, closure and no-op generation passed
+
+$ PATH="$PWD/.tools/powershell:$PATH" scripts/test-install.sh
+Revision 0b3625e329dfd8f82f8ffc84d05d6fa9dda7aa10
+PowerShell on Linux also matched, exit 0.
+Matching UTF-8 JSON, exit 0. check-links --json -- --Café & 中文 % guide.md
+PowerShell on Linux also matched, exit 1.
+Matching UTF-8 JSON, exit 1. check-links --json broken.md
+PowerShell on Linux also matched, exit 2.
+Matching UTF-8 JSON, exit 2. search --json 
+PowerShell on Linux also matched, exit 3.
+Matching UTF-8 JSON, exit 3. check-links --json --ci --base empty --head 0000000000000000000000000000000000000000
+PowerShell on Linux also matched, exit 4.
+Matching UTF-8 JSON, exit 4. decisions init --json --apply
+PowerShell on Linux also matched, exit 5.
+Matching UTF-8 JSON, exit 5. check-links --json invalid.md
+PowerShell on Linux also matched, exit 0.
+Matching UTF-8 JSON, exit 0. list --json
+PowerShell on Linux also matched, exit 2.
+Matching UTF-8 JSON, exit 2. check-links --json broken.md
+T09 Linux installation and launch checks passed.

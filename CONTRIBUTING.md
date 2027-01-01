@@ -2,6 +2,18 @@
 
 Start with [the handoff](agent-toolkit-spec-v0.3.md) and [current decisions](docs/decisions/README.md). Develop in a trusted checkout. Use Java 21, Clojure 1.12.8 and CLI 1.12.8.1698 on Linux or the 1.12.8.1691 MSI on Windows. Java 25 is a second smoke target. Check pins in [deps.edn](deps.edn), the brick dependencies and [workspace.edn](workspace.edn) before changing any version. Record compatibility results for deliberate upgrades.
 
+## Pull requests and releases
+
+Keep `main` releasable. After the initial import, each commit on `main` should correspond to one merged pull request.
+
+1. Start a short-lived branch from the latest `main`. Keep one logical change per PR, including documentation fixes. Use as many commits as you need on the branch.
+2. Run the [applicable checks](#repeatable-checks). Open a PR against `main` with a title that describes the change. Explain why it matters, what changed, how you verified it and any remaining risks. GitHub uses the PR title and description for the squash commit.
+3. Request an independent review with `@codex review` in a PR comment. Address findings and resolve review conversations. For changes flagged by `decision-review`, follow [Protect reviews](#protect-reviews). Codex feedback cannot grant [owner approval](docs/decisions/require-owner-approval.md#decision).
+4. Bring the branch up to date with `main` and check the latest CI run. Both `ubuntu` and `windows` must pass. The workflow skips `decision-review` when no decision needs review.
+5. Once the owner authorizes the merge, use **Squash and merge**. GitHub deletes the merged branch. Never push directly to `main`, force-push it or bypass protections.
+
+Prepare version changes and release notes in a focused PR. After it merges, tag the approved commit on `main` (for example, `v0.1.0`) and publish a GitHub Release from that tag with the owner's explicit authorization. A merge alone does not publish a release.
+
 ## Local setup
 
 This Ubuntu workspace already has isolated Java, Clojure and tooling under ignored `.tools/`. Activate those paths in a Bash session with `source .tools/env`. The session uses a disposable JVM home inside the checkout. Use it for development and disposable projects. A real user installation requires a clean revision, a normal JVM home and specific approval.
